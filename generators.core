@@ -63,6 +63,19 @@ generators:
                        can be included in the parameter list of the user-instantiated
                        component (default: false)
 
+  date:
+    interpreter: python3
+    command: template/date.py
+    description: Generate vhdl package, which contains current date and time of when generator was executed.
+    usage: |
+      Date and Time VHDL Package generator
+
+      Parameters: 
+        output_file:
+          name:   The file name for the rendered template
+          type:   The file type of the rendered template (vhdlSource, verilogSource, etc.)
+        template: The file name of the template
+
   template:
     interpreter: python3
     command: template/template_generator.py

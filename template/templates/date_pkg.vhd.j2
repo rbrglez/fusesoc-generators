@@ -1,0 +1,24 @@
+{#
+Render a VHDL package containing constants
+
+Required varaibles:
+
+package_name - The name of the VHDL package
+
+Example:
+
+generate:
+
+    date_pkg_vhdl:
+        generator: date
+        position:  first
+        parameters:
+            output_file:  {name: date_pkg.vhd, type: vhdlSource}
+            template:     date_pkg_vhd.j2
+            package_name: date_pkg
+#}
+PACKAGE {{ package_name }} IS
+
+CONSTANT DATE_C : string := "{{ date }}";
+
+END PACKAGE;

@@ -1,0 +1,43 @@
+CAPI=2:
+
+name:        fusesoc:utils:generators_date_package:0.1.0
+description: Simple example of generating package with current date
+
+filesets:
+
+    vhdl_files:
+        depend: 
+            - "fusesoc:utils:generators"
+        files:
+            - "date_top.vhd"
+        file_type: "vhdlSource-2008"
+
+generate:
+
+    date_pkg_vhdl:
+        generator: date
+        position:  first
+        parameters:
+            output_file:  {name: date_pkg.vhd, type: vhdlSource}
+            template:     date_pkg.vhd.j2
+            package_name: date_pkg
+
+
+targets:
+
+    default: &default
+        filesets:
+            - "vhdl_files"
+        generate:
+            - "date_pkg_vhdl"
+        toplevel:     
+            - "date_top"
+
+    vivado_project:
+        <<: *default
+        default_tool: "vivado"
+        tools:
+          vivado:
+            source_mgmt_mode: "All"
+            part: "xc7a35ticsg324-1L"
+            jobs: 16
